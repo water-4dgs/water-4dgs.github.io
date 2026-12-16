@@ -1,0 +1,305 @@
+{
+  "scenes": [
+    {
+      "id": "octopus",
+      "label": "Octopus",
+      "methods": {
+        "gt": {
+          "file": "assets/compare/octopus/gt.jpg",
+          "size": [
+            960,
+            535
+          ]
+        },
+        "water4dgs": {
+          "file": "assets/compare/octopus/water4dgs.jpg",
+          "size": [
+            960,
+            535
+          ]
+        },
+        "deformable": {
+          "file": "assets/compare/octopus/deformable.jpg",
+          "size": [
+            960,
+            535
+          ]
+        },
+        "seaanchor": {
+          "file": "assets/compare/octopus/seaanchor.jpg",
+          "size": [
+            960,
+            535
+          ]
+        },
+        "watersplat": {
+          "file": "assets/compare/octopus/watersplat.jpg",
+          "size": [
+            960,
+            535
+          ]
+        }
+      },
+      "temporal": [
+        "assets/temporal/octopus/00.jpg",
+        "assets/temporal/octopus/01.jpg",
+        "assets/temporal/octopus/02.jpg",
+        "assets/temporal/octopus/03.jpg",
+        "assets/temporal/octopus/04.jpg",
+        "assets/temporal/octopus/05.jpg",
+        "assets/temporal/octopus/06.jpg"
+      ]
+    },
+    {
+      "id": "shark",
+      "label": "Shark",
+      "methods": {
+        "gt": {
+          "file": "assets/compare/shark/gt.jpg",
+          "size": [
+            960,
+            538
+          ]
+        },
+        "water4dgs": {
+          "file": "assets/compare/shark/water4dgs.jpg",
+          "size": [
+            960,
+            538
+          ]
+        },
+        "deformable": {
+          "file": "assets/compare/shark/deformable.jpg",
+          "size": [
+            960,
+            538
+          ]
+        },
+        "seaanchor": {
+          "file": "assets/compare/shark/seaanchor.jpg",
+          "size": [
+            960,
+            538
+          ]
+        },
+        "watersplat": {
+          "file": "assets/compare/shark/watersplat.jpg",
+          "size": [
+            960,
+            538
+          ]
+        }
+      },
+      "temporal": [
+        "assets/temporal/shark/00.jpg",
+        "assets/temporal/shark/01.jpg",
+        "assets/temporal/shark/02.jpg",
+        "assets/temporal/shark/03.jpg",
+        "assets/temporal/shark/04.jpg",
+        "assets/temporal/shark/05.jpg",
+        "assets/temporal/shark/06.jpg"
+      ]
+    },
+    {
+      "id": "turtle",
+      "label": "Turtle",
+      "methods": {
+        "gt": {
+          "file": "assets/compare/turtle/gt.jpg",
+          "size": [
+            960,
+            501
+          ]
+        },
+        "water4dgs": {
+          "file": "assets/compare/turtle/water4dgs.jpg",
+          "size": [
+            960,
+            501
+          ]
+        },
+        "deformable": {
+          "file": "assets/compare/turtle/deformable.jpg",
+          "size": [
+            960,
+            501
+          ]
+        },
+        "seaanchor": {
+          "file": "assets/compare/turtle/seaanchor.jpg",
+          "size": [
+            960,
+            501
+          ]
+        },
+        "watersplat": {
+          "file": "assets/compare/turtle/watersplat.jpg",
+          "size": [
+            960,
+            501
+          ]
+        }
+      },
+      "temporal": [
+        "assets/temporal/turtle/00.jpg",
+        "assets/temporal/turtle/01.jpg",
+        "assets/temporal/turtle/02.jpg",
+        "assets/temporal/turtle/03.jpg",
+        "assets/temporal/turtle/04.jpg",
+        "assets/temporal/turtle/05.jpg",
+        "assets/temporal/turtle/06.jpg"
+      ]
+    },
+    {
+      "id": "ray",
+      "label": "Ray",
+      "methods": {
+        "gt": {
+          "file": "assets/compare/ray/gt.jpg",
+          "size": [
+            960,
+            536
+          ]
+        },
+        "water4dgs": {
+          "file": "assets/compare/ray/water4dgs.jpg",
+          "size": [
+            960,
+            536
+          ]
+        },
+        "deformable": {
+          "file": "assets/compare/ray/deformable.jpg",
+          "size": [
+            960,
+            536
+          ]
+        },
+        "seaanchor": {
+          "file": "assets/compare/ray/seaanchor.jpg",
+          "size": [
+            960,
+            536
+          ]
+        },
+        "watersplat": {
+          "file": "assets/compare/ray/watersplat.jpg",
+          "size": [
+            960,
+            536
+          ]
+        }
+      },
+      "temporal": [
+        "assets/temporal/ray/00.jpg",
+        "assets/temporal/ray/01.jpg",
+        "assets/temporal/ray/02.jpg",
+        "assets/temporal/ray/03.jpg",
+        "assets/temporal/ray/04.jpg",
+        "assets/temporal/ray/05.jpg",
+        "assets/temporal/ray/06.jpg"
+      ]
+    },
+    {
+      "id": "thermalspring",
+      "label": "Thermal spring",
+      "methods": {
+        "gt": {
+          "file": "assets/compare/thermalspring/gt.jpg",
+          "size": [
+            960,
+            600
+          ]
+        },
+        "water4dgs": {
+          "file": "assets/compare/thermalspring/water4dgs.jpg",
+          "size": [
+            960,
+            600
+          ]
+        },
+        "deformable": {
+          "file": "assets/compare/thermalspring/deformable.jpg",
+          "size": [
+            960,
+            600
+          ]
+        },
+        "seaanchor": {
+          "file": "assets/compare/thermalspring/seaanchor.jpg",
+          "size": [
+            960,
+            600
+          ]
+        },
+        "watersplat": {
+          "file": "assets/compare/thermalspring/watersplat.jpg",
+          "size": [
+            960,
+            600
+          ]
+        }
+      },
+      "temporal": [
+        "assets/temporal/thermalspring/00.jpg",
+        "assets/temporal/thermalspring/01.jpg",
+        "assets/temporal/thermalspring/02.jpg",
+        "assets/temporal/thermalspring/03.jpg",
+        "assets/temporal/thermalspring/04.jpg",
+        "assets/temporal/thermalspring/05.jpg",
+        "assets/temporal/thermalspring/06.jpg"
+      ]
+    },
+    {
+      "id": "river",
+      "label": "River",
+      "methods": {
+        "gt": {
+          "file": "assets/compare/river/gt.jpg",
+          "size": [
+            578,
+            433
+          ]
+        },
+        "water4dgs": {
+          "file": "assets/compare/river/water4dgs.jpg",
+          "size": [
+            578,
+            433
+          ]
+        },
+        "deformable": {
+          "file": "assets/compare/river/deformable.jpg",
+          "size": [
+            578,
+            433
+          ]
+        },
+        "seaanchor": {
+          "file": "assets/compare/river/seaanchor.jpg",
+          "size": [
+            578,
+            433
+          ]
+        },
+        "watersplat": {
+          "file": "assets/compare/river/watersplat.jpg",
+          "size": [
+            578,
+            433
+          ]
+        }
+      },
+      "temporal": [
+        "assets/temporal/river/00.jpg",
+        "assets/temporal/river/01.jpg",
+        "assets/temporal/river/02.jpg",
+        "assets/temporal/river/03.jpg",
+        "assets/temporal/river/04.jpg",
+        "assets/temporal/river/05.jpg",
+        "assets/temporal/river/06.jpg"
+      ]
+    }
+  ],
+  "frame": "000017"
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Water-4DGS: Physics-Structured Image Formation for Dynamic Underwater Gaussian Splatting</title>
+  <meta name="description" content="Water-4DGS models underwater image formation in dynamic Gaussian scenes for novel view synthesis from calibrated monocular underwater video." />
+  <meta property="og:title" content="Water-4DGS" />
+  <meta property="og:description" content="Physics-structured image formation for dynamic underwater Gaussian splatting." />
+  <meta property="og:image" content="assets/figs/qualitative.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b4f6c'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%235ec8d8' opacity='.85'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sea-bg" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="eyebrow">IEEE Transactions on Neural Networks and Learning Systems · under review</p>
+    <h1>Water-4DGS</h1>
+    <p class="subtitle">Physics-Structured Image Formation for Dynamic Underwater Gaussian Splatting</p>
+    <p class="authors">Anonymous Authors</p>
+    <p class="affiliations">Author affiliations will appear with the arXiv / camera-ready version.</p>
+
+    <div class="btn-row">
+      <a class="btn" href="assets/video/teaser.mp4">Video</a>
+      <a class="btn" href="#abstract">Abstract</a>
+      <a class="btn btn-soon" href="#code" title="Code will be released">Code <span>soon</span></a>
+      <a class="btn btn-soon" href="#bibtex" title="arXiv link coming">arXiv <span>soon</span></a>
+      <a class="btn btn-ghost" href="#compare">Interactive demo</a>
+    </div>
+
+    <div class="teaser-card">
+      <video class="teaser" src="assets/video/teaser.mp4" controls playsinline muted loop preload="metadata" poster="assets/figs/qualitative.jpg"></video>
+      <p class="caption">Teaser: novel-view comparisons and free-view renders on UWMotion. Drag the comparison slider below for frame-level inspection.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="abstract" class="panel">
+      <h2>Abstract</h2>
+      <p>
+        At a moving occlusion boundary in underwater video, light from several depths can reach the same pixel.
+        Applying a mean transmittance after color blending loses the correspondence between each surface color and its optical path.
+        To preserve this correspondence, we propose <strong>Water-4DGS</strong> for novel view synthesis from calibrated monocular underwater video.
+        The method combines (1) a per-Gaussian image formation model that attenuates each color at the deformed depth before blending,
+        (2) two neural networks that predict spatial variations in the medium and a frame-wide temporal offset, and
+        (3) a two-pass rendering scheme that uses the same visibility weights for direct light and backscatter.
+        On <strong>UWMotion</strong> (six sequences, 918 registered frames), Water-4DGS achieves a mean PSNR of <strong>30.57&nbsp;dB</strong>,
+        compared with 28.94&nbsp;dB for our implementation of SeaAnchor-GS.
+      </p>
+      <ul class="bullets">
+        <li>Bounded per-Gaussian transmittance before alpha blending</li>
+        <li>Spatial + temporal medium networks with independent time inputs</li>
+        <li>Two-pass rasterization that shares visibility for direct light and backscatter</li>
+      </ul>
+    </section>
+
+    <section id="compare" class="panel">
+      <h2>Interactive novel-view compare</h2>
+      <p class="lead">
+        Pick a UWMotion sequence, choose two methods, and drag the handle. Default view uses a held-out test frame
+        (<code id="frame-id">000017</code>).
+      </p>
+
+      <div class="toolbar" id="scene-tabs" role="tablist" aria-label="UWMotion sequences"></div>
+
+      <div class="method-bar">
+        <label>Left
+          <select id="left-method"></select>
+        </label>
+        <label>Right
+          <select id="right-method"></select>
+        </label>
+        <button type="button" id="swap-methods" class="linkish">Swap</button>
+      </div>
+
+      <div class="slider" id="compare-slider" tabindex="0" aria-label="Drag to compare two methods">
+        <img id="cmp-right" alt="Right method" draggable="false" />
+        <div class="slider-overlay" id="cmp-overlay">
+          <img id="cmp-left" alt="Left method" draggable="false" />
+        </div>
+        <div class="slider-handle" id="cmp-handle" aria-hidden="true">
+          <span></span>
+        </div>
+        <div class="slider-labels">
+          <span id="label-left">GT</span>
+          <span id="label-right">Water-4DGS</span>
+        </div>
+      </div>
+      <p class="hint">Tip: use ← / → after clicking the comparison, or drag on touch devices.</p>
+    </section>
+
+    <section id="temporal" class="panel">
+      <h2>Time scrubber</h2>
+      <p class="lead">Seven chronological test views for the selected sequence (camera pose and time both change).</p>
+      <div class="temporal-wrap">
+        <img id="temporal-view" alt="Water-4DGS temporal novel view" />
+        <input id="temporal-range" type="range" min="0" max="6" value="0" step="1" />
+        <div class="temporal-meta">
+          <span id="temporal-label">t = 0 / 6</span>
+          <div class="filmstrip" id="filmstrip"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="panel">
+      <h2>Method overview</h2>
+      <p class="lead">
+        Deformation places each Gaussian at time <em>t<sub>g</sub></em>. Medium networks query optical properties at
+        <em>t<sub>m</sub></em>. Two rasterization passes reuse the same visibility weights for attenuated color and backscatter.
+      </p>
+      <figure>
+        <img src="assets/figs/pipeline.jpg" alt="Water-4DGS pipeline" />
+        <figcaption>Pipeline: HexPlane deformation, spatial/temporal medium residual, two-pass composition.</figcaption>
+      </figure>
+      <div class="two-col">
+        <figure>
+          <img src="assets/figs/medium.jpg" alt="Medium networks" />
+          <figcaption>Spatial branch at each deformed center; temporal branch shared per frame.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/figs/sensitivity.jpg" alt="Time sensitivity" />
+          <figcaption>At fixed pose, renders respond more to deformation-time shifts than equal medium-time shifts.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="results" class="panel">
+      <h2>Results gallery</h2>
+      <div class="gallery">
+        <figure>
+          <img src="assets/figs/qualitative.jpg" alt="Qualitative novel views on UWMotion" />
+          <figcaption>Novel views on UWMotion with predicted depth insets.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/figs/error_maps.jpg" alt="Error maps" />
+          <figcaption>Per-pixel absolute RGB error on octopus, ray, and river.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/figs/temporal_compact.jpg" alt="Temporal novel views" />
+          <figcaption>Seven test views per sequence in chronological order.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/figs/panama.jpg" alt="Panama reef comparison" />
+          <figcaption>Static reef comparison on Panama (SeaThru-NeRF split).</figcaption>
+        </figure>
+      </div>
+
+      <div class="stats">
+        <div><strong>30.57 dB</strong><span>Mean PSNR on UWMotion</span></div>
+        <div><strong>0.926</strong><span>Mean SSIM</span></div>
+        <div><strong>918</strong><span>Registered frames</span></div>
+        <div><strong>6</strong><span>Dynamic sequences</span></div>
+      </div>
+    </section>
+
+    <section id="code" class="panel">
+      <h2>Code &amp; data</h2>
+      <p>
+        Training and evaluation code for Water-4DGS will be released publicly after the manuscript is posted on arXiv.
+        UWMotion construction details (poses, splits, and sequence sources) are described in the paper.
+      </p>
+      <div class="soon-box">
+        <p><strong>Status:</strong> code forthcoming · dataset release policy pending author confirmation of video licenses</p>
+        <p>Preferred citation and repository URL will be updated here when available.</p>
+      </div>
+    </section>
+
+    <section id="bibtex" class="panel">
+      <h2>BibTeX</h2>
+      <pre id="bib"><code>@article{water4dgs2026,
+  title   = {Water-4DGS: Physics-Structured Image Formation for Dynamic Underwater Gaussian Splatting},
+  author  = {Anonymous Authors},
+  journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  year    = {2026},
+  note    = {Under review. Project: https://water-4dgs.github.io/}
+}</code></pre>
+      <button type="button" class="btn" id="copy-bib">Copy BibTeX</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Project page for Water-4DGS. Layout inspired by academic project pages such as SeaSplat.</p>
+    <p><a href="https://water-4dgs.github.io/">https://water-4dgs.github.io/</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
