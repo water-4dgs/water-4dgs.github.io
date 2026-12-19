@@ -11,6 +11,9 @@
   const DEFAULT_RIGHT = "water4dgs";
 
   const els = {
+    videoTabs: document.getElementById("video-tabs"),
+    video: document.getElementById("scene-video"),
+    videoCaption: document.getElementById("video-caption"),
     tabs: document.getElementById("scene-tabs"),
     left: document.getElementById("left-method"),
     right: document.getElementById("right-method"),
@@ -23,20 +26,20 @@
     labelL: document.getElementById("label-left"),
     labelR: document.getElementById("label-right"),
     frameId: document.getElementById("frame-id"),
-    temporal: document.getElementById("temporal-view"),
-    range: document.getElementById("temporal-range"),
-    temporalLabel: document.getElementById("temporal-label"),
-    filmstrip: document.getElementById("filmstrip"),
-    copy: document.getElementById("copy-bib"),
-    bib: document.getElementById("bib"),
+    lightbox: document.getElementById("lightbox"),
+    lightboxImg: document.getElementById("lightbox-img"),
+    lightboxClose: document.getElementById("lightbox-close"),
   };
 
   let manifest = null;
   let sceneId = null;
+  let videoId = null;
   let pos = 0.5;
   let dragging = false;
 
   const sceneOf = (id) => manifest.scenes.find((s) => s.id === id);
+  const compareScenes = () => manifest.scenes.filter((scene) => scene.compare);
+  const videoScenes = () => manifest.videos || [];
 
   function fillMethodSelect(select, preferred) {
     select.innerHTML = "";
@@ -74,34 +77,17 @@
     requestAnimationFrame(() => setSlider(pos));
   }
 
-  function syncTemporal(index = 0) {
-    const scene = sceneOf(sceneId);
-    const frames = scene.temporal || [];
-    if (!frames.length) return;
-    const i = Math.max(0, Math.min(frames.length - 1, index));
-    els.range.max = String(frames.length - 1);
-    els.range.value = String(i);
-    els.temporal.src = frames[i];
-    els.temporalLabel.textContent = `frame ${i} / ${frames.length - 1}`;
-    [...els.filmstrip.querySelectorAll("button")].forEach((btn, idx) => {
-      btn.setAttribute("aria-current", idx === i ? "true" : "false");
+  function selectVideo(id) {
+    const clip = videoScenes().find((item) => item.id === id) || videoScenes()[0];
+    if (!clip) return;
+    videoId = clip.id;
+    [...els.videoTabs.querySelectorAll(".thumb")].forEach((tab) => {
+      tab.setAttribute("aria-selected", tab.dataset.scene === clip.id ? "true" : "false");
     });
-  }
-
-  function buildFilmstrip() {
-    const scene = sceneOf(sceneId);
-    els.filmstrip.innerHTML = "";
-    (scene.temporal || []).forEach((src, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.title = `Frame ${idx}`;
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = "";
-      btn.appendChild(img);
-      btn.addEventListener("click", () => syncTemporal(idx));
-      els.filmstrip.appendChild(btn);
-    });
+    els.video.src = clip.file;
+    els.video.poster = clip.poster || "";
+    els.videoCaption.textContent = clip.caption;
+    els.video.play().catch(() => {});
   }
 
   function selectScene(id) {
@@ -120,9 +106,7 @@
         if (alt) els.right.value = alt.value;
       }
     }
-    buildFilmstrip();
     syncCompare();
-    syncTemporal(Number(els.range.value) || 0);
   }
 
   function pointerRatio(event) {
@@ -131,20 +115,15 @@
     return x / rect.width;
   }
 
-  function onPointerDown(event) {
-    dragging = true;
-    els.slider.setPointerCapture?.(event.pointerId);
-    setSlider(pointerRatio(event));
-    event.preventDefault();
+  function openLightbox(src, alt) {
+    els.lightboxImg.src = src;
+    els.lightboxImg.alt = alt || "";
+    els.lightbox.hidden = false;
   }
 
-  function onPointerMove(event) {
-    if (!dragging) return;
-    setSlider(pointerRatio(event));
-  }
-
-  function onPointerUp() {
-    dragging = false;
+  function closeLightbox() {
+    els.lightbox.hidden = true;
+    els.lightboxImg.src = "";
   }
 
   async function init() {
@@ -152,7 +131,25 @@
     manifest = await res.json();
     els.frameId.textContent = manifest.frame;
 
-    manifest.scenes.forEach((scene, idx) => {
+    videoScenes().forEach((clip, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thumb";
+      btn.dataset.scene = clip.id;
+      btn.setAttribute("role", "tab");
+      const img = document.createElement("img");
+      img.src = clip.poster;
+      img.alt = "";
+      const label = document.createElement("span");
+      label.textContent = clip.label;
+      btn.append(img, label);
+      btn.addEventListener("click", () => selectVideo(clip.id));
+      els.videoTabs.appendChild(btn);
+      if (idx === 0) videoId = clip.id;
+    });
+    selectVideo(videoId || videoScenes()[0].id);
+
+    compareScenes().forEach((scene, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tab";
@@ -163,8 +160,7 @@
       els.tabs.appendChild(btn);
       if (idx === 0) sceneId = scene.id;
     });
-
-    selectScene(sceneId || manifest.scenes[0].id);
+    selectScene(sceneId || compareScenes()[0].id);
 
     els.left.addEventListener("change", syncCompare);
     els.right.addEventListener("change", syncCompare);
@@ -174,26 +170,32 @@
       els.right.value = a;
       syncCompare();
     });
-    els.range.addEventListener("input", () => syncTemporal(Number(els.range.value)));
 
-    els.slider.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("pointermove", onPointerMove);
-    window.addEventListener("pointerup", onPointerUp);
+    els.slider.addEventListener("pointerdown", (event) => {
+      dragging = true;
+      els.slider.setPointerCapture?.(event.pointerId);
+      setSlider(pointerRatio(event));
+      event.preventDefault();
+    });
+    window.addEventListener("pointermove", (event) => {
+      if (dragging) setSlider(pointerRatio(event));
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
     els.slider.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft") setSlider(pos - 0.04);
       if (event.key === "ArrowRight") setSlider(pos + 0.04);
     });
     window.addEventListener("resize", () => setSlider(pos));
 
-    els.copy.addEventListener("click", async () => {
-      const text = els.bib.textContent;
-      try {
-        await navigator.clipboard.writeText(text);
-        els.copy.textContent = "Copied";
-        setTimeout(() => { els.copy.textContent = "Copy BibTeX"; }, 1200);
-      } catch (_) {
-        els.copy.textContent = "Select & copy manually";
-      }
+    document.querySelectorAll(".zoomable img").forEach((img) => {
+      img.addEventListener("click", () => openLightbox(img.src, img.alt));
+    });
+    els.lightboxClose.addEventListener("click", closeLightbox);
+    els.lightbox.addEventListener("click", (event) => {
+      if (event.target === els.lightbox) closeLightbox();
+    });
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLightbox();
     });
   }
 

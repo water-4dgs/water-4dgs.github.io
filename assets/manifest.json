@@ -1,104 +1,55 @@
 {
   "scenes": [
     {
-      "id": "octopus",
-      "label": "Octopus",
+      "id": "thermalspring",
+      "label": "Thermal spring",
       "methods": {
         "gt": {
-          "file": "assets/compare/octopus/gt.jpg",
+          "file": "assets/compare/thermalspring/gt.jpg",
           "size": [
             960,
-            535
+            600
           ]
         },
         "water4dgs": {
-          "file": "assets/compare/octopus/water4dgs.jpg",
+          "file": "assets/compare/thermalspring/water4dgs.jpg",
           "size": [
             960,
-            535
+            600
           ]
         },
         "deformable": {
-          "file": "assets/compare/octopus/deformable.jpg",
+          "file": "assets/compare/thermalspring/deformable.jpg",
           "size": [
             960,
-            535
+            600
           ]
         },
         "seaanchor": {
-          "file": "assets/compare/octopus/seaanchor.jpg",
+          "file": "assets/compare/thermalspring/seaanchor.jpg",
           "size": [
             960,
-            535
+            600
           ]
         },
         "watersplat": {
-          "file": "assets/compare/octopus/watersplat.jpg",
+          "file": "assets/compare/thermalspring/watersplat.jpg",
           "size": [
             960,
-            535
+            600
           ]
         }
       },
       "temporal": [
-        "assets/temporal/octopus/00.jpg",
-        "assets/temporal/octopus/01.jpg",
-        "assets/temporal/octopus/02.jpg",
-        "assets/temporal/octopus/03.jpg",
-        "assets/temporal/octopus/04.jpg",
-        "assets/temporal/octopus/05.jpg",
-        "assets/temporal/octopus/06.jpg"
-      ]
-    },
-    {
-      "id": "shark",
-      "label": "Shark",
-      "methods": {
-        "gt": {
-          "file": "assets/compare/shark/gt.jpg",
-          "size": [
-            960,
-            538
-          ]
-        },
-        "water4dgs": {
-          "file": "assets/compare/shark/water4dgs.jpg",
-          "size": [
-            960,
-            538
-          ]
-        },
-        "deformable": {
-          "file": "assets/compare/shark/deformable.jpg",
-          "size": [
-            960,
-            538
-          ]
-        },
-        "seaanchor": {
-          "file": "assets/compare/shark/seaanchor.jpg",
-          "size": [
-            960,
-            538
-          ]
-        },
-        "watersplat": {
-          "file": "assets/compare/shark/watersplat.jpg",
-          "size": [
-            960,
-            538
-          ]
-        }
-      },
-      "temporal": [
-        "assets/temporal/shark/00.jpg",
-        "assets/temporal/shark/01.jpg",
-        "assets/temporal/shark/02.jpg",
-        "assets/temporal/shark/03.jpg",
-        "assets/temporal/shark/04.jpg",
-        "assets/temporal/shark/05.jpg",
-        "assets/temporal/shark/06.jpg"
-      ]
+        "assets/temporal/thermalspring/00.jpg",
+        "assets/temporal/thermalspring/01.jpg",
+        "assets/temporal/thermalspring/02.jpg",
+        "assets/temporal/thermalspring/03.jpg",
+        "assets/temporal/thermalspring/04.jpg",
+        "assets/temporal/thermalspring/05.jpg",
+        "assets/temporal/thermalspring/06.jpg"
+      ],
+      "compare": true
     },
     {
       "id": "turtle",
@@ -148,7 +99,8 @@
         "assets/temporal/turtle/04.jpg",
         "assets/temporal/turtle/05.jpg",
         "assets/temporal/turtle/06.jpg"
-      ]
+      ],
+      "compare": true
     },
     {
       "id": "ray",
@@ -198,57 +150,110 @@
         "assets/temporal/ray/04.jpg",
         "assets/temporal/ray/05.jpg",
         "assets/temporal/ray/06.jpg"
-      ]
+      ],
+      "compare": true
     },
     {
-      "id": "thermalspring",
-      "label": "Thermal spring",
+      "id": "octopus",
+      "label": "Octopus",
       "methods": {
         "gt": {
-          "file": "assets/compare/thermalspring/gt.jpg",
+          "file": "assets/compare/octopus/gt.jpg",
           "size": [
             960,
-            600
+            535
           ]
         },
         "water4dgs": {
-          "file": "assets/compare/thermalspring/water4dgs.jpg",
+          "file": "assets/compare/octopus/water4dgs.jpg",
           "size": [
             960,
-            600
+            535
           ]
         },
         "deformable": {
-          "file": "assets/compare/thermalspring/deformable.jpg",
+          "file": "assets/compare/octopus/deformable.jpg",
           "size": [
             960,
-            600
+            535
           ]
         },
         "seaanchor": {
-          "file": "assets/compare/thermalspring/seaanchor.jpg",
+          "file": "assets/compare/octopus/seaanchor.jpg",
           "size": [
             960,
-            600
+            535
           ]
         },
         "watersplat": {
-          "file": "assets/compare/thermalspring/watersplat.jpg",
+          "file": "assets/compare/octopus/watersplat.jpg",
           "size": [
             960,
-            600
+            535
           ]
         }
       },
       "temporal": [
-        "assets/temporal/thermalspring/00.jpg",
-        "assets/temporal/thermalspring/01.jpg",
-        "assets/temporal/thermalspring/02.jpg",
-        "assets/temporal/thermalspring/03.jpg",
-        "assets/temporal/thermalspring/04.jpg",
-        "assets/temporal/thermalspring/05.jpg",
-        "assets/temporal/thermalspring/06.jpg"
-      ]
+        "assets/temporal/octopus/00.jpg",
+        "assets/temporal/octopus/01.jpg",
+        "assets/temporal/octopus/02.jpg",
+        "assets/temporal/octopus/03.jpg",
+        "assets/temporal/octopus/04.jpg",
+        "assets/temporal/octopus/05.jpg",
+        "assets/temporal/octopus/06.jpg"
+      ],
+      "compare": false
+    },
+    {
+      "id": "shark",
+      "label": "Shark",
+      "methods": {
+        "gt": {
+          "file": "assets/compare/shark/gt.jpg",
+          "size": [
+            960,
+            538
+          ]
+        },
+        "water4dgs": {
+          "file": "assets/compare/shark/water4dgs.jpg",
+          "size": [
+            960,
+            538
+          ]
+        },
+        "deformable": {
+          "file": "assets/compare/shark/deformable.jpg",
+          "size": [
+            960,
+            538
+          ]
+        },
+        "seaanchor": {
+          "file": "assets/compare/shark/seaanchor.jpg",
+          "size": [
+            960,
+            538
+          ]
+        },
+        "watersplat": {
+          "file": "assets/compare/shark/watersplat.jpg",
+          "size": [
+            960,
+            538
+          ]
+        }
+      },
+      "temporal": [
+        "assets/temporal/shark/00.jpg",
+        "assets/temporal/shark/01.jpg",
+        "assets/temporal/shark/02.jpg",
+        "assets/temporal/shark/03.jpg",
+        "assets/temporal/shark/04.jpg",
+        "assets/temporal/shark/05.jpg",
+        "assets/temporal/shark/06.jpg"
+      ],
+      "compare": false
     },
     {
       "id": "river",
@@ -298,8 +303,53 @@
         "assets/temporal/river/04.jpg",
         "assets/temporal/river/05.jpg",
         "assets/temporal/river/06.jpg"
-      ]
+      ],
+      "compare": false
     }
   ],
-  "frame": "000017"
+  "frame": "000017",
+  "videos": [
+    {
+      "id": "thermalspring",
+      "label": "Thermal spring",
+      "file": "assets/video/thermalspring.mp4",
+      "poster": "assets/video/thermalspring.jpg",
+      "caption": "Thermal spring \u00b7 captured frames (left) and Water-4DGS renders (right), in capture order."
+    },
+    {
+      "id": "turtle",
+      "label": "Turtle",
+      "file": "assets/video/turtle.mp4",
+      "poster": "assets/video/turtle.jpg",
+      "caption": "Turtle \u00b7 captured frames (left) and Water-4DGS renders (right), in capture order."
+    },
+    {
+      "id": "ray",
+      "label": "Ray",
+      "file": "assets/video/ray.mp4",
+      "poster": "assets/video/ray.jpg",
+      "caption": "Ray \u00b7 captured frames (left) and Water-4DGS renders (right), in capture order."
+    },
+    {
+      "id": "octopus",
+      "label": "Octopus",
+      "file": "assets/video/octopus.mp4",
+      "poster": "assets/video/octopus.jpg",
+      "caption": "Octopus \u00b7 captured frames (left) and Water-4DGS renders (right), in capture order."
+    },
+    {
+      "id": "shark",
+      "label": "Shark",
+      "file": "assets/video/shark.mp4",
+      "poster": "assets/video/shark.jpg",
+      "caption": "Shark \u00b7 captured frames (left) and Water-4DGS renders (right), in capture order."
+    },
+    {
+      "id": "river",
+      "label": "River",
+      "file": "assets/video/river.mp4",
+      "poster": "assets/video/river.jpg",
+      "caption": "River \u00b7 captured frames (left) and Water-4DGS renders (right), in capture order."
+    }
+  ]
 }

@@ -31,9 +31,9 @@ git push -u origin main
 
 ## Contents
 
-- Interactive A/B slider over GT / Water-4DGS / Deformable 3DGS / SeaAnchor-GS / WaterSplatting
-- Per-sequence time scrubber (7 test views)
-- Paper figures + compressed teaser video
+- Per-sequence side-by-side videos, thermal spring first
+- Interactive A/B slider on thermal spring, turtle, and ray
+- Paper figures with click-to-enlarge
 - Code marked **coming soon** (as requested)
 
 Assets are web-resized JPEGs + a ~2.7 MB teaser; source renders stay in the research tree.
