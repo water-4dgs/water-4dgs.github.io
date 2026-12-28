@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Water-4DGS: Underwater 4D Gaussian Splatting with Decoupled Motion and Medium Models for Dynamic Scene Reconstruction</title>
+  <meta name="description" content="Water-4DGS models dynamic underwater scenes with decoupled motion and medium time inputs for novel view synthesis from calibrated monocular underwater video." />
+  <meta property="og:title" content="Water-4DGS" />
+  <meta property="og:description" content="Underwater 4D Gaussian splatting with decoupled motion and medium models for dynamic scene reconstruction." />
+  <meta property="og:image" content="assets/video/thermalspring.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b4f6c'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%235ec8d8' opacity='.85'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">Water-4DGS</a>
+    <nav>
+      <a href="#videos">Videos</a>
+      <a href="#compare">Compare</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <p class="venue">IEEE TNNLS · under review</p>
+    <h1>Water-4DGS</h1>
+    <p class="subtitle">Underwater 4D Gaussian Splatting with Decoupled Motion and Medium Models for Dynamic Scene Reconstruction</p>
+    <div class="chips">
+      <span>Per-Gaussian transmittance</span>
+      <span>Spatial + temporal medium</span>
+      <span>Two-pass rasterization</span>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="#videos">Videos</a>
+      <a class="btn btn-ghost" href="#compare">Compare</a>
+      <a class="btn btn-soon" href="#code">Code <span>soon</span></a>
+    </div>
+  </section>
+
+  <main>
+    <section id="videos" class="block">
+      <div class="section-head">
+        <p class="kicker">01 · Sequences</p>
+        <h2>Captured video and Water-4DGS renders</h2>
+        <p>Each clip plays one UWMotion sequence. The left half is the captured frame; the right half is the Water-4DGS render at the same camera. Thermal spring is shown first.</p>
+      </div>
+      <div class="stage">
+        <div class="stage-labels">
+          <span>Captured</span>
+          <span>Water-4DGS</span>
+        </div>
+        <video id="scene-video" controls playsinline muted loop autoplay preload="metadata"></video>
+        <p class="caption" id="video-caption">Thermal spring · captured frames and Water-4DGS renders in capture order.</p>
+      </div>
+      <div class="thumb-rail" id="video-tabs" role="tablist" aria-label="Sequence videos"></div>
+    </section>
+
+    <section id="abstract" class="block prose">
+      <div class="section-head">
+        <p class="kicker">02 · Abstract</p>
+        <h2>Abstract</h2>
+      </div>
+      <p>
+        Underwater environments are often highly dynamic, with moving objects and currents that redistribute suspended particles.
+        Object motion changes the distance light travels through water, and shifting water properties alter a surface's appearance even at a fixed distance.
+        We present <strong>Water-4DGS</strong>, a physics-informed 4D Gaussian splatting framework that models these two sources of appearance variation through separate time inputs for scene deformation and the underwater medium.
+        Spatial and temporal networks jointly predict channelwise attenuation and backscatter coefficients from each Gaussian's deformed center and the medium time, and a two-pass renderer attenuates each Gaussian's color before blending while sharing visibility weights between direct light and backscatter.
+        On <strong>UWMotion</strong> (six real-world sequences, 918 registered frames), Water-4DGS achieves a mean PSNR of <strong>30.57&nbsp;dB</strong>, a mean SSIM of <strong>0.926</strong>, and a mean LPIPS of <strong>0.145</strong> at <strong>63.6&nbsp;FPS</strong>.
+      </p>
+    </section>
+
+    <section id="compare" class="block">
+      <div class="section-head">
+        <p class="kicker">03 · Comparison</p>
+        <h2>Drag to compare novel views</h2>
+        <p>Still-frame comparison on thermal spring, turtle, and ray. Choose two methods and drag the handle. The default view is a held-out test frame (<code id="frame-id">000017</code>).</p>
+      </div>
+
+      <div class="toolbar" id="scene-tabs" role="tablist" aria-label="UWMotion sequences"></div>
+
+      <div class="method-bar">
+        <label>Left
+          <select id="left-method"></select>
+        </label>
+        <label>Right
+          <select id="right-method"></select>
+        </label>
+        <button type="button" id="swap-methods" class="linkish">Swap</button>
+      </div>
+
+      <div class="slider" id="compare-slider" tabindex="0" aria-label="Drag to compare two methods">
+        <img id="cmp-right" alt="Right method" draggable="false" />
+        <div class="slider-overlay" id="cmp-overlay">
+          <img id="cmp-left" alt="Left method" draggable="false" />
+        </div>
+        <div class="slider-handle" id="cmp-handle" aria-hidden="true">
+          <span></span>
+        </div>
+        <div class="slider-labels">
+          <span id="label-left">Ground truth</span>
+          <span id="label-right">Water-4DGS</span>
+        </div>
+      </div>
+      <p class="hint">Drag the handle, or use ← / → after clicking the comparison.</p>
+    </section>
+
+    <section id="method" class="block">
+      <div class="section-head">
+        <p class="kicker">04 · Method</p>
+        <h2>Method overview</h2>
+        <p>Deformation places each Gaussian at time <em>t<sub>g</sub></em>. Medium networks query optical properties at <em>t<sub>m</sub></em>. Two rasterization passes reuse the same visibility weights for attenuated color and backscatter.</p>
+      </div>
+      <figure class="zoomable">
+        <img src="assets/figs/pipeline.jpg" alt="Water-4DGS pipeline" />
+        <figcaption>Pipeline: HexPlane deformation, spatial/temporal medium residual, two-pass composition.</figcaption>
+      </figure>
+      <div class="two-col">
+        <figure class="zoomable">
+          <img src="assets/figs/medium.jpg" alt="Medium networks" />
+          <figcaption>Spatial branch at each deformed center; temporal branch shared per frame.</figcaption>
+        </figure>
+        <figure class="zoomable">
+          <img src="assets/figs/sensitivity.jpg" alt="Time sensitivity" />
+          <figcaption>At fixed pose, renders respond more to deformation-time shifts than equal medium-time shifts.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="results" class="block">
+      <div class="section-head">
+        <p class="kicker">05 · Results</p>
+        <h2>Results</h2>
+      </div>
+      <div class="stats">
+        <div><strong>30.57 dB</strong><span>Mean PSNR on UWMotion</span></div>
+        <div><strong>0.926</strong><span>Mean SSIM</span></div>
+        <div><strong>0.145</strong><span>Mean LPIPS</span></div>
+        <div><strong>63.6 FPS</strong><span>Mean rendering speed</span></div>
+      </div>
+      <div class="gallery">
+        <figure class="zoomable">
+          <img src="assets/figs/qualitative.jpg" alt="Qualitative novel views on UWMotion" />
+          <figcaption>Novel views on UWMotion with predicted depth insets.</figcaption>
+        </figure>
+        <figure class="zoomable">
+          <img src="assets/figs/error_maps.jpg" alt="Error maps" />
+          <figcaption>Per-pixel absolute RGB error on octopus, ray, and river.</figcaption>
+        </figure>
+        <figure class="zoomable">
+          <img src="assets/figs/temporal_compact.jpg" alt="Temporal novel views" />
+          <figcaption>Seven test views per sequence in chronological order.</figcaption>
+        </figure>
+        <figure class="zoomable">
+          <img src="assets/figs/static_reef.jpg" alt="Static underwater reef comparison" />
+          <figcaption>Static reef comparison on IUI3-RedSea and JapaneseGardens (SeaThru-NeRF).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="code" class="block prose">
+      <div class="section-head">
+        <p class="kicker">06 · Code</p>
+        <h2>Code and data</h2>
+      </div>
+      <p>
+        Training and evaluation code for Water-4DGS, together with the UWMotion benchmark construction details (poses, splits, and sequence sources), will be released publicly upon acceptance.
+      </p>
+      <div class="soon-box">
+        <p><strong>Status:</strong> code and dataset release upon acceptance</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Project page for Water-4DGS.</p>
+    <p><a href="https://water-4dgs.github.io/">https://water-4dgs.github.io/</a></p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <img id="lightbox-img" alt="" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
